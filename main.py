@@ -19,5 +19,5 @@ model = joblib.load("model.joblib")
 @app.post("/predict")
 async def predict(data: ApiInput) -> ApiOutput:
 
-    prediction = model.predict(np.array(data.features).reshape(-1,1))
-    return ApiOutput(forecast=prediction)
+    prediction = model.predict(data.features)
+    return ApiOutput(forecast=prediction[0])

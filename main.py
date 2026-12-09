@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import List
+import numpy as np
 import joblib
 
 # Reemplace esto con su implementación:
@@ -17,5 +18,6 @@ model = joblib.load("model.joblib")
 # Reemplace esto con su implementación:
 @app.post("/predict")
 async def predict(data: ApiInput) -> ApiOutput:
-    prediction = model.predict(data.features)
+
+    prediction = model.predict(np.array(data.features).reshape(-1,1))
     return ApiOutput(forecast=prediction)

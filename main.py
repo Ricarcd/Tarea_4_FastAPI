@@ -9,7 +9,7 @@ class ApiInput(BaseModel):
     features : List[float]
 
 # Reemplace esto con su implementación:
-class ApiOutput(...):
+class ApiOutput(BaseModel):
     forecast :float
 
 app = FastAPI()
